@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crisis Engine — Optic Nerve | Affordable Audio-Reactive HDMI Visualizer Pedal</title>
+  <meta name="description" content="Optic Nerve by Crisis Engine: affordable, plug-and-play HDMI stage visuals built like a real stompbox. Zero laptops, zero Wi-Fi, zero menus. Launching on Kickstarter April 2027." />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Crisis Engine — Optic Nerve Visualizer Pedal" />
+  <meta property="og:description" content="Affordable, plug-and-play HDMI stage visuals built like a real stompbox. Drops straight onto a pedalboard or synth desk. Kickstarter April 2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://crisisenginelab.com/" />
+
+  <!-- =========================================================
+       GOOGLE ANALYTICS 4 (GA4)
+       Replace G-XXXXXXXXXX in BOTH places below with the real
+       Measurement ID from analytics.google.com
+       ========================================================= -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47HFX07ZKS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-47HFX07ZKS');
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #131319;
+      --surface-2: #1a1a23;
+      --border: #272736;
+      --text: #f5f5f7;
+      --muted: #a1a1b3;
+      --cyan: #00e5ff;
+      --magenta: #ff2a85;
+      --yellow: #ffd500;
+      --radius: 10px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      line-height: 1.55;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(0, 229, 255, 0.08), transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(255, 42, 133, 0.07), transparent 60%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NTSC-inspired top accent bar */
+    .color-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cyan) 0% 33.3%, var(--magenta) 33.3% 66.6%, var(--yellow) 66.6% 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    /* Typographic logo placeholder — swap for <img> once I've got the logo ready */
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1.5px solid var(--cyan);
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ABOVE-THE-FOLD HERO */
+    .hero {
+      padding: 36px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      color: #d6d6e2;
+      margin-bottom: 22px;
+      max-width: 52ch;
+    }
+
+    .subtitle strong { color: var(--text); }
+
+    /* HIGH-CONTRAST VISUALLY SEPARATED CTA BLOCK */
+    .cta-panel {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.10), rgba(255, 42, 133, 0.10)), var(--surface);
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 229, 255, 0.10);
+    }
+
+    .cta-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-date {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: var(--cyan);
+      color: #07090d;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      padding: 13px 24px;
+      border-radius: 8px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #4df0ff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.55);
+    }
+
+    .cta-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* MEDIA PLACEHOLDER SLOT */
+    .media-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      border-radius: 12px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.14), rgba(255, 42, 133, 0.08) 45%, #0e0e14 80%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      border: 1px solid rgba(255, 213, 0, 0.4);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      background: rgba(11, 11, 14, 0.65);
+    }
+
+    .media-caption {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .media-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 38ch;
+      line-height: 1.45;
+    }
+
+    /* SECTIONS BELOW THE FOLD */
+    section.content-section {
+      padding: 52px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 24px;
+    }
+
+    /* SPECS GRID */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .spec-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .spec-card p {
+      font-size: 0.92rem;
+      color: #d6d6e2;
+    }
+
+    .spec-card strong { color: var(--text); }
+
+    /* FOUNDER STORY */
+    .story-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--yellow);
+      border-radius: var(--radius);
+      padding: 28px;
+      max-width: 780px;
+    }
+
+    .story-box p {
+      color: #d6d6e2;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .story-box p:last-of-type { margin-bottom: 20px; }
+
+    .story-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cyan);
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links a {
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-links a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .contact-email {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .contact-email:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    /* NOTIFY ME MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1.5px solid var(--cyan);
+      border-radius: 14px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 229, 255, 0.16);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .modal-close:hover { color: var(--text); border-color: var(--text); }
+
+    .modal h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .modal form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .modal input[type="email"]:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      min-height: 1.2em;
+    }
+
+    .form-status.ok { color: #4ade80; }
+    .form-status.err { color: var(--magenta); }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero { padding: 24px 0 36px; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .nav-links { display: none; }
+      .story-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="color-bar" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav-row">
+      <a href="#" class="brand">
+        <span class="brand-mark">CE</span>
+        <span>Crisis Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#specs">Specs</a>
+        <a href="#builder">The Builder</a>
+        <a href="mailto:hello@crisisenginelab.com">hello@crisisenginelab.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABOVE-THE-FOLD HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Affordable Hardware Visualizer
+          </div>
+          <h1>OPTIC NERVE</h1>
+          <p class="subtitle">
+            <strong>Audio-reactive HDMI stage visuals built like a real stompbox.</strong>
+            Zero laptops, zero Wi-Fi, zero menus. Drops straight onto a guitar pedalboard or synth desk.
+          </p>
+
+          <!-- VISUALLY SEPARATED PRIMARY CTA -->
+          <div class="cta-panel">
+            <div class="cta-meta">
+              <span class="pill pill-date">Kickstarter · April 2027</span>
+            </div>
+            <div class="cta-actions">
+              <button type="button" class="btn-primary js-open-modal" data-source="hero_cta">
+                Notify Me on Launch
+              </button>
+              <span class="cta-note">One email when we go live. No spam.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEDIA PLACEHOLDER SLOT
+             Later, delete the inner <div> elements below and drop in:
+             <img src="optic-nerve-proto.gif" alt="Optic Nerve pedal running live shaders" />
+             or a muted looping <video autoplay loop muted playsinline src="demo.mp4"></video>
+        -->
+        <div class="media-frame" role="img" aria-label="Optic Nerve prototype visual preview coming soon">
+          <div class="media-badge">PROTOTYPE IN PROGRESS</div>
+          <div class="media-caption">Live Shader Demo &amp; Hardware Photos Coming Soon</div>
+          <div class="media-sub">125B aluminum stompbox · Mini HDMI · Pre-loaded shaders + USB logo overlay</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HARDWARE SPECS -->
+    <section id="specs" class="content-section">
+      <div class="container">
+        <div class="section-label">Hardware Specs // Under the Hood</div>
+        <h2>Built for Dark Stages &amp; Real Pedalboards</h2>
+
+        <div class="specs-grid">
+          <div class="spec-card">
+            <div class="spec-title">Tactile Controls</div>
+            <p><strong>4 knobs</strong> (COLOR, DEPTH, GAIN, ENERGY), <strong>1 soft-touch footswitch</strong> (NEXT), <strong>1 tactile button</strong> (PREV/HD), and a live status/beat LED.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-title">Auto-Switching Audio</div>
+            <p><strong>3.5 mm stereo line-in</strong>, <strong>1/4" instrument in + passive 1 M&Omega; thru</strong> for guitar rigs, plus a <strong>built-in electret mic</strong> for room/PA audio.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-title">Video &amp; Branding</div>
+            <p><strong>High-definition HDMI output.</strong> Works with standard HDMI-to-RCA adapters for CRTs. Pre-loaded shaders + <strong>USB drag-and-drop band/artist logo overlay</strong>.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-title">MIDI, Power &amp; Enclosure</div>
+            <p><strong>3.5 mm TRS MIDI Type A</strong> input. Runs on standard <strong>9V DC center-negative</strong> pedalboard power or <strong>microUSB</strong>. Rugged <strong>Hammond 125B</strong> aluminum enclosure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER STORY -->
+    <section id="builder" class="content-section">
+      <div class="container">
+        <div class="section-label">From the Builder</div>
+        <h2>Garage-Assembled, Proven on Kickstarter</h2>
+
+        <div class="story-box">
+          <p>
+            Hi! I'm Brandon Schreiber, the creator of the <strong>Optic Nerve</strong>, and I'm excited to share this project with you. My last Kickstarter project was <strong>Leviathan</strong>- a custom circuit board designed to automate the care of reef aquariums.
+          </p>
+          <p>
+            While aquariums and audio gear are very different worlds, the internal circuit design and manufacturing aren't much different. That campaign taught me a ton about sourcing parts, producing and testing boards, and supporting niche hardware long after it ships into your hands.
+          </p>
+          <p>
+            My last Kickstarter surpassed its funding goal by more than <strong>1,000%</strong>, allowing me to do some pretty cool stuff, including buying an automated pick-and-place circuit board assembly machine to run right in my garage. I handle the entire chain of assembling and testing every piece of hardware to make sure the end product meets high standards.
+          </p>
+          <p>
+            It's been about six years since I've felt any of my personal projects have been interesting, unique, and useful enough to justify spinning up another Kickstarter. If you'd like to follow along on this journey and be notified the moment Optic Nerve goes live, hit the button below!
+          </p>
+
+          <div class="story-actions">
+            <button type="button" class="btn-primary js-open-modal" data-source="story_cta">
+              Notify Me on Launch
+            </button>
+            <a
+              class="btn-secondary js-track-link"
+              data-link-name="kickstarter_profile"
+              href="https://www.kickstarter.com/profile/crisisenginelab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Previous Kickstarter Profile &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong>Crisis Engine</strong> &middot;
+        <a class="contact-email" href="mailto:hello@crisisenginelab.com">hello@crisisenginelab.com</a>
+        <div style="margin-top: 6px; font-size: 0.8rem;">&copy; 2027 Crisis Engine. All rights reserved.</div>
+      </div>
+
+      <div class="social-links">
+        <a class="js-track-link" data-link-name="instagram" href="https://instagram.com/crisisenginelab" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="js-track-link" data-link-name="tiktok" href="https://tiktok.com/@crisisenginelab" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="js-track-link" data-link-name="youtube" href="https://youtube.com/@CrisisEngineLab" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="js-track-link" data-link-name="reddit" href="https://reddit.com/u/CrisisEngineLab" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a class="js-track-link" data-link-name="kickstarter_footer" href="https://www.kickstarter.com/profile/crisisenginelab" target="_blank" rel="noopener noreferrer">Kickstarter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTIFY ME POP-UP MODAL -->
+  <div class="modal-backdrop" id="notifyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      <h3 id="modalTitle">Get Notified on Launch</h3>
+      <p>Drop your email and I'll send you one heads-up when the Optic Nerve Kickstarter goes live in April 2027.</p>
+      <form id="waitlistForm">
+        <input
+          type="email"
+          id="emailInput"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" class="btn-primary" id="submitBtn">Count Me In</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. GOOGLE SHEETS APPS SCRIPT URL
+    // Paste the deployed Web App URL below.
+    // =========================================================
+    const WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycby1rhZfqjDgLjIvi_cbFi6ATH-QGJ7rlXnZOsvZTzg5KSgFovhbqwZszpKD8d--hwRn/exec";
+
+    // Optional later: If I want the "Notify Me" buttons to jump straight
+    // to the Kickstarter prelaunch or project page instead of opening the email modal,
+    // paste that URL here (e.g. "https://www.kickstarter.com/projects/...")
+    const KICKSTARTER_PRELAUNCH_URL = "";
+
+    const modal = document.getElementById("notifyModal");
+    const closeBtn = document.getElementById("closeModal");
+    const emailInput = document.getElementById("emailInput");
+    const form = document.getElementById("waitlistForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    let activeCtaLocation = "unknown";
+
+    function trackEvent(eventName, params) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params || {});
+      }
+    }
+
+    document.querySelectorAll(".js-open-modal").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCtaLocation = btn.dataset.source || "unknown";
+        trackEvent("cta_click", { cta_location: activeCtaLocation });
+
+        if (KICKSTARTER_PRELAUNCH_URL) {
+          window.open(KICKSTARTER_PRELAUNCH_URL, "_blank", "noopener");
+          return;
+        }
+        modal.classList.add("open");
+        setTimeout(() => emailInput.focus(), 50);
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.querySelectorAll(".js-track-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        trackEvent("outbound_click", { destination: link.dataset.linkName || link.href });
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      if (WAITLIST_ENDPOINT.includes("PASTE_YOUR_")) {
+        formStatus.className = "form-status err";
+        formStatus.textContent = "Waitlist endpoint not configured yet.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const body = new URLSearchParams();
+        body.append("email", email);
+        body.append("referrer", document.referrer || "direct");
+        body.append("utm_source", params.get("utm_source") || "");
+        body.append("utm_campaign", params.get("utm_campaign") || "");
+        body.append("cta_location", activeCtaLocation);
+        body.append("device", window.innerWidth <= 768 ? "mobile" : "desktop");
+
+        await fetch(WAITLIST_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          body
+        });
+
+        trackEvent("generate_lead", {
+          method: "waitlist_modal",
+          cta_location: activeCtaLocation
+        });
+        formStatus.className = "form-status ok";
+        formStatus.textContent = "You're on the list! Watch your inbox in April 2027.";
+        form.reset();
+      } catch (err) {
+        formStatus.className = "form-status err";
+        formStatus.textContent = "Something went wrong. Email hello@crisisenginelab.com instead.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Count Me In";
+      }
+    });
+  </script>
+</body>
+</html>
