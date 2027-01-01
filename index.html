@@ -277,6 +277,38 @@
       display: block;
     }
 
+    /* SUBTLE SCROLL CUE */
+    .scroll-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 22px auto 0;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .scroll-cue:hover {
+      color: var(--cyan);
+    }
+
+    .scroll-arrow {
+      color: var(--cyan);
+      font-size: 0.9rem;
+      line-height: 1;
+      animation: cue-bob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cue-bob {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(4px); opacity: 1; }
+    }
+
     /* SECTIONS BELOW THE FOLD */
     section.content-section {
       padding: 52px 0;
@@ -581,7 +613,7 @@
         padding: 12px 0;
       }
       .hero {
-        padding: 16px 0 28px;
+        padding: 16px 0 18px;
       }
       .hero-grid {
         grid-template-columns: 1fr;
@@ -615,6 +647,9 @@
       }
       .cta-note {
         font-size: 0.78rem;
+      }
+      .scroll-cue {
+        margin-top: 14px;
       }
       .nav-links { display: none; }
       section.content-section { padding: 40px 0; }
@@ -702,6 +737,11 @@
           />
         </div>
       </div>
+
+      <a href="#specs" class="scroll-cue" aria-label="Scroll down for hardware specs and builder story">
+        <span>Specs &amp; Builder Story</span>
+        <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+      </a>
     </section>
 
     <!-- HARDWARE SPECS -->
