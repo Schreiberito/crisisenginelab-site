@@ -136,58 +136,6 @@
       color: var(--muted);
     }
 
-    .press-section {
-      margin-top: 2rem;
-    }
-    
-    .press-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #00E5FF;
-      margin-bottom: 0.9rem;
-    }
-    
-    .press-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-    
-    .press-card {
-      background: #141419;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 1.15rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    
-    .press-quote {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: #FFFFFF;
-      margin: 0;
-    }
-    
-    .press-source {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.6);
-    }
-    
-    @media (max-width: 720px) {
-      .press-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .nav-links a:hover { color: var(--text); }
 
     /* ABOVE-THE-FOLD HERO */
@@ -392,32 +340,91 @@
       border-left: 3px solid var(--yellow);
       border-radius: var(--radius);
       padding: 28px;
-      max-width: 780px;
+      max-width: 860px;
     }
 
-    .story-box p {
+    .story-box > p {
       color: #d6d6e2;
       font-size: 0.98rem;
-      margin-bottom: 14px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      max-width: 68ch;
     }
 
-    .story-box p:last-of-type { margin-bottom: 20px; }
+    .story-box > p strong {
+      color: var(--text);
+    }
+
+    .story-box > p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* PRESS QUOTES */
+    .press-section {
+      margin: 24px 0 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .press-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    .press-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .press-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .press-quote {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .press-source {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
     .story-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--cyan);
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 8px;
       border: 1px solid rgba(0, 229, 255, 0.35);
       transition: background 0.15s ease;
@@ -568,7 +575,7 @@
     .form-status.ok { color: #4ade80; }
     .form-status.err { color: var(--magenta); }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE (MOBILE-FIRST READABILITY) */
     @media (max-width: 860px) {
       .hero { padding: 24px 0 36px; }
       .hero-grid {
@@ -576,7 +583,30 @@
         gap: 24px;
       }
       .nav-links { display: none; }
-      .story-box { padding: 20px; }
+      section.content-section { padding: 40px 0; }
+      .story-box { padding: 22px 18px; }
+    }
+
+    @media (max-width: 720px) {
+      .press-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-box > p {
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .story-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .story-actions .btn-primary,
+      .story-actions .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -615,7 +645,7 @@
           <!-- VISUALLY SEPARATED PRIMARY CTA -->
           <div class="cta-panel">
             <div class="cta-meta">
-              <span class="pill pill-date">Kickstarter · April 2027</span>
+              <span class="pill pill-date">Kickstarter &middot; April 2027</span>
             </div>
             <div class="cta-actions">
               <button type="button" class="btn-primary js-open-modal" data-source="hero_cta">
@@ -678,16 +708,13 @@
 
         <div class="story-box">
           <p>
-            Hi! I'm Brandon Schreiber, the creator of the <strong>Optic Nerve</strong>, and I'm excited to share this project with you. My last Kickstarter project was <strong>Leviathan</strong>- a custom circuit board designed to automate the care of reef aquariums.
+            Hi! I'm <strong>Brandon Schreiber</strong>, a hardware builder in <strong>Knoxville, TN</strong>, and the creator of the <strong>Optic Nerve</strong>. Between DJing for eight years, learning guitar for the past two, and attending well over 100 live shows, I've seen firsthand how much live visuals elevate a set. I've watched way too many bands play in front of blank venue screens and projectors. I built the Optic Nerve so any musician can drop plug-and-play stage visuals straight into their rig without complex setup or high costs.
           </p>
           <p>
-            While aquariums and audio gear are very different worlds, the internal circuit design and manufacturing aren't much different. That campaign taught me a ton about sourcing parts, producing and testing boards, and supporting niche hardware long after it ships into your hands.
+            While audio gear is a new lane for me, designing and shipping custom electronics isn't. My last Kickstarter&mdash;<strong>Leviathan</strong>, a custom reef-aquarium controller&mdash;cleared its funding goal by <strong>over 1,000%</strong> and won the Knoxville Entrepreneur Center's <em>What's the Big Idea</em> competition in 2021 (judged by a panel that included <strong>Ashley Capps</strong>, founder of Bonnaroo and Big Ears). That campaign let me set up an automated pick-and-place machine right in my garage, so I can assemble and test every piece of hardware myself to make sure it's built to last.
           </p>
           <p>
-            My last Kickstarter surpassed its funding goal by more than <strong>1,000%</strong>, allowing me to do some pretty cool stuff, including buying an automated pick-and-place circuit board assembly machine to run right in my garage. I handle the entire chain of assembling and testing every piece of hardware to make sure the end product meets high standards.
-          </p>
-          <p>
-            It's been about six years since I've felt any of my personal projects have been interesting, unique, and useful enough to justify spinning up another Kickstarter. If you'd like to follow along on this journey and be notified the moment Optic Nerve goes live, hit the button below!
+            It's been six years since any of my personal projects felt unique and useful enough to spin up another Kickstarter. Optic Nerve spoke to me, though&mdash;I hope it does to you as well. If you'd like to follow along and get a heads-up the moment Optic Nerve goes live, hit the button below!
           </p>
 
           <div class="press-section">
@@ -695,15 +722,15 @@
             <div class="press-grid">
               <div class="press-card">
                 <p class="press-quote">"It's easy to use, affordable, &amp; packs a ton of features into a tiny package."</p>
-                <span class="press-source">— Reefs.com</span>
+                <span class="press-source">&mdash; Reefs.com</span>
               </div>
               <div class="press-card">
                 <p class="press-quote">"The bleeding edge of where the new aquarium tech is coming out of."</p>
-                <span class="press-source">— The Aquarium Guys</span>
+                <span class="press-source">&mdash; The Aquarium Guys</span>
               </div>
               <div class="press-card">
                 <p class="press-quote">"Leviathan is the DIY Controller of 2020."</p>
-                <span class="press-source">— Reef Builders</span>
+                <span class="press-source">&mdash; Reef Builders</span>
               </div>
             </div>
           </div>
