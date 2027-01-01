@@ -6,16 +6,34 @@
   <title>Crisis Engine — Optic Nerve | Affordable Audio-Reactive HDMI Visualizer Pedal</title>
   <meta name="description" content="Optic Nerve by Crisis Engine: affordable, plug-and-play HDMI stage visuals built like a real stompbox. Zero laptops, zero Wi-Fi, zero menus. Launching on Kickstarter April 2027." />
 
+  <!-- Favicons -->
+  <link rel="icon" href="assets/ce-favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/ce-favicon.png" type="image/png" sizes="180x180" />
+  <link rel="apple-touch-icon" href="assets/ce-favicon.png" />
+
+  <!-- Brand Typography: Chakra Petch (Headings), Inter (Body), JetBrains Mono (Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
   <!-- Open Graph / Social Preview -->
   <meta property="og:title" content="Crisis Engine — Optic Nerve Visualizer Pedal" />
   <meta property="og:description" content="Affordable, plug-and-play HDMI stage visuals built like a real stompbox. Drops straight onto a pedalboard or synth desk. Kickstarter April 2027." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://crisisenginelab.com/" />
+  <meta property="og:image" content="https://crisisenginelab.com/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Crisis Engine — Optic Nerve audio-reactive HDMI visualizer pedal" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crisis Engine — Optic Nerve Visualizer Pedal" />
+  <meta name="twitter:description" content="Affordable, plug-and-play HDMI stage visuals built like a real stompbox. Drops straight onto a pedalboard or synth desk. Kickstarter April 2027." />
+  <meta name="twitter:image" content="https://crisisenginelab.com/assets/og-preview.png" />
 
   <!-- =========================================================
        GOOGLE ANALYTICS 4 (GA4)
-       Replace G-XXXXXXXXXX in BOTH places below with the real
-       Measurement ID from analytics.google.com
        ========================================================= -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-47HFX07ZKS"></script>
   <script>
@@ -31,13 +49,16 @@
       --surface: #131319;
       --surface-2: #1a1a23;
       --border: #272736;
-      --text: #f5f5f7;
+      --text: #ffffff;
       --muted: #a1a1b3;
       --cyan: #00e5ff;
       --magenta: #ff2a85;
       --yellow: #ffd500;
       --radius: 10px;
       --max-w: 1120px;
+      --font-heading: "Chakra Petch", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,7 +67,7 @@
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -91,25 +112,19 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
+      color: var(--text);
     }
 
-    /* Typographic logo placeholder — swap for <img> once I've got the logo ready */
-    .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1.5px solid var(--cyan);
-      display: grid;
-      place-items: center;
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0;
-      color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -129,7 +144,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1fr 1.05fr;
       gap: 36px;
       align-items: center;
     }
@@ -138,8 +153,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
+      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cyan);
@@ -155,15 +171,17 @@
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 3.7rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
       line-height: 1.04;
       margin-bottom: 12px;
+      color: var(--text);
     }
 
     .subtitle {
-      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      font-size: clamp(1.02rem, 1.8vw, 1.16rem);
       color: #d6d6e2;
       margin-bottom: 22px;
       max-width: 52ch;
@@ -186,7 +204,7 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 0.8rem;
     }
 
@@ -215,10 +233,12 @@
       border: none;
       cursor: pointer;
       background: var(--cyan);
-      color: #07090d;
-      font-weight: 800;
-      font-size: 0.98rem;
-      letter-spacing: 0.02em;
+      color: #0b0b0e;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       padding: 13px 24px;
       border-radius: 8px;
       transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
@@ -236,29 +256,16 @@
       color: var(--muted);
     }
 
-    /* MEDIA PLACEHOLDER SLOT */
+    /* HERO 16:9 MEDIA FRAME */
     .media-frame {
       position: relative;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       width: 100%;
       border-radius: 12px;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.025) 0px,
-          rgba(255, 255, 255, 0.025) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.14), rgba(255, 42, 133, 0.08) 45%, #0e0e14 80%);
+      background: var(--bg);
       border: 1px solid var(--border);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
     .media-frame img,
@@ -269,33 +276,6 @@
       display: block;
     }
 
-    .media-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      border: 1px solid rgba(255, 213, 0, 0.4);
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      background: rgba(11, 11, 14, 0.65);
-    }
-
-    .media-caption {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .media-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      max-width: 38ch;
-      line-height: 1.45;
-    }
-
     /* SECTIONS BELOW THE FOLD */
     section.content-section {
       padding: 52px 0;
@@ -303,8 +283,9 @@
     }
 
     .section-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
+      font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--magenta);
@@ -312,10 +293,12 @@
     }
 
     h2 {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.015em;
+      font-family: var(--font-heading);
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
       margin-bottom: 24px;
+      color: var(--text);
     }
 
     /* SPECS GRID */
@@ -333,8 +316,9 @@
     }
 
     .spec-title {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cyan);
@@ -406,6 +390,14 @@
       gap: 20px;
     }
 
+    .footer-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
     .social-links {
       display: flex;
       flex-wrap: wrap;
@@ -429,7 +421,7 @@
 
     .contact-email {
       color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       border-bottom: 1px dashed var(--border);
     }
 
@@ -479,8 +471,11 @@
     .modal-close:hover { color: var(--text); border-color: var(--text); }
 
     .modal h3 {
-      font-size: 1.35rem;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
       margin-bottom: 8px;
+      color: var(--text);
     }
 
     .modal p {
@@ -502,6 +497,7 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
+      font-family: var(--font-body);
       font-size: 1rem;
       outline: none;
     }
@@ -537,7 +533,7 @@
   <header>
     <div class="container nav-row">
       <a href="#" class="brand">
-        <span class="brand-mark">CE</span>
+        <img src="assets/ce-favicon.svg" alt="Crisis Engine logo" class="brand-logo" width="30" height="30" />
         <span>Crisis Engine</span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
@@ -577,15 +573,16 @@
           </div>
         </div>
 
-        <!-- MEDIA PLACEHOLDER SLOT
-             Later, delete the inner <div> elements below and drop in:
-             <img src="optic-nerve-proto.gif" alt="Optic Nerve pedal running live shaders" />
-             or a muted looping <video autoplay loop muted playsinline src="demo.mp4"></video>
-        -->
-        <div class="media-frame" role="img" aria-label="Optic Nerve prototype visual preview coming soon">
-          <div class="media-badge">PROTOTYPE IN PROGRESS</div>
-          <div class="media-caption">Live Shader Demo &amp; Hardware Photos Coming Soon</div>
-          <div class="media-sub">125B aluminum stompbox · Mini HDMI · Pre-loaded shaders + USB logo overlay</div>
+        <!-- 16:9 HERO MEDIA SLOT -->
+        <div class="media-frame">
+          <img
+            src="assets/pre-launch-card.jpg"
+            alt="Optic Nerve audio-reactive HDMI visualizer pedal — Sound In. Live Visuals Out."
+            width="2688"
+            height="1512"
+            decoding="async"
+            fetchpriority="high"
+          />
         </div>
       </div>
     </section>
@@ -662,7 +659,7 @@
   <footer>
     <div class="container footer-row">
       <div>
-        <strong>Crisis Engine</strong> &middot;
+        <strong class="footer-brand">Crisis Engine</strong> &middot;
         <a class="contact-email" href="mailto:hello@crisisenginelab.com">hello@crisisenginelab.com</a>
         <div style="margin-top: 6px; font-size: 0.8rem;">&copy; 2027 Crisis Engine. All rights reserved.</div>
       </div>
@@ -701,13 +698,11 @@
   <script>
     // =========================================================
     // 1. GOOGLE SHEETS APPS SCRIPT URL
-    // Paste the deployed Web App URL below.
     // =========================================================
     const WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycby1rhZfqjDgLjIvi_cbFi6ATH-QGJ7rlXnZOsvZTzg5KSgFovhbqwZszpKD8d--hwRn/exec";
 
-    // Optional later: If I want the "Notify Me" buttons to jump straight
-    // to the Kickstarter prelaunch or project page instead of opening the email modal,
-    // paste that URL here (e.g. "https://www.kickstarter.com/projects/...")
+    // Optional later: Paste your live Kickstarter URL here on launch day
+    // so both "Notify Me" buttons jump straight to the campaign page.
     const KICKSTARTER_PRELAUNCH_URL = "";
 
     const modal = document.getElementById("notifyModal");
